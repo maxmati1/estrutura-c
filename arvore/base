@@ -1,5 +1,5 @@
-#incluide <stdio.h>
-#incluide <stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 struct nodo{
 	int valor;
