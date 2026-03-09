@@ -1,0 +1,5 @@
+1.	Adicione ao main um novo nó com o valor 10 e conecte-o como filho à direita do nodo8. - Feito
+2.	Escreva um printf que imprima o valor do nodo4 acessando-o a partir do nodo5 (ex: nodo5->esq->dir->valor).
+3.	Crie uma função void imprimir(Nodo *n) que receba um nó e imprima seu valor. Use-a no main para imprimir o nodo5.
+4.	Escreva um if que verifique se o nodo8 possui um filho à esquerda e imprima "Vazio" caso seja NULL.
+Mude o valor do nodo1 para 7 sem criar um novo nó, apenas acessando o ponteiro existente.
