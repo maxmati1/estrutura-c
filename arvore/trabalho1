@@ -1,32 +1,22 @@
 excercicio 16/03 Inserir Listas:
 
-1. Ordem impressa (in-order)
-1, 2, 3, 4, 5, 7, 8, 9
+1. Ao adicionar 7, 3 e 9, o 7 fica à esquerda do 8, o 9 à direita do 8 e o 3 fica à esquerda do 4. Como o imprimir está em in-order, a saída será: 1 2 3 4 5 7 8 9.
 
-2. Mudança do printf
-Vira pré-ordem (raiz-esquerda-direita) → imprime primeiro o nó atual.
+2. Se o printf for movido antes da chamada da esquerda, a ordem muda para pré-ordem (raiz, esquerda, direita).
 
-3. Estrutura da árvore (5, 2, 1, 8, 4)
+3. Estrutura da árvore 
+        5
+      /   \
+     2     8
+    / \
+   1   4
 
-5 (raiz)
-esquerda → 2
-direita → 8
-2
-esquerda → 1
-direita → 4
-1 → sem filhos
-4 → sem filhos
-8 → sem filhos
 
-4. add(root, 5)
-Vai para a direita (na maioria dos casos).
+4. Ao executar add(raiz, 5), o valor 5 não entra na esquerda e vai para a direita, sendo inserido como filho à direita em algum ponto da árvore.
 
-5. Verificar NULL
-Para saber onde inserir.
-Sem isso → erro de ponteiro (segfault).
+5.Para saber onde inserir. Sem isso ocorre erro de ponteiro (segfault).
 
-6. Ordem decrescente
-
+6. 
 void imprimir(Nodo *n){
     if(n != NULL){
         imprimir(n->dir);
@@ -35,8 +25,7 @@ void imprimir(Nodo *n){
     }
 }
 
-7. Função existe
-
+7. 
 int existe(Nodo *n, int valor){
     if(n == NULL) return 0;
     if(n->valor == valor) return 1;
@@ -46,23 +35,21 @@ int existe(Nodo *n, int valor){
         return existe(n->dir, valor);
 }
 
-8. Quantidade de nodos
-
+8. 
 int contar(Nodo *n){
     if(n == NULL) return 0;
     return 1 + contar(n->esq) + contar(n->dir);
 }
 
-9. Maior valor
-
+9. 
 int maior(Nodo *n){
+    if(n == NULL) return -1;
     while(n->dir != NULL)
         n = n->dir;
     return n->valor;
 }
 
-10. Soma dos valores
-
+10. 
 int soma(Nodo *n){
     if(n == NULL) return 0;
     return n->valor + soma(n->esq) + soma(n->dir);
@@ -71,50 +58,31 @@ int soma(Nodo *n){
 
 exercicio 19/03 Remoção:
 
-1. Nodo 10 sem filhos
-Caso de nodo folha.
-→ ponteiro do pai vira NULL.
+1. Ao remover um nodo sem filhos, o código entra no caso de folha e o pai passa a apontar para NULL naquele lado.
 
-2. Remover a raiz
-Não funciona corretamente (pai é NULL e o código não trata).
+2. Se tentarmos remover a raiz (por exemplo rem(root, 5)), o código não trata esse caso corretamente, porque o pai começa sendo o próprio nodo. Isso pode gerar comportamento errado, como a raiz não sendo atualizada corretamente ou a estrutura ficando inconsistente.
 
-3. Subárvore
+3.Ao remover o 20, entra no caso de “1 filho à esquerda” e o 15 passa a ocupar o lugar do 20 na ligação com o pai.
 
-Antes:
+4. Se o nodo tiver dois filhos ,ele usa o sucessor (menor valor da direita), copia o valor para o nodo e depois remove o sucessor ajustando os ponteiros.
 
-20
-esquerda → 15
+5. Se o valor não for encontrado (filho vira NULL), o código não entra no if(filho != NULL), então simplesmente não imprime nada.
 
-Depois:
-→ 15 sobe e fica no lugar do 20.
+6. free(filho);
 
-4. Nodo com dois filhos
-O código não trata corretamente esse caso.
+7. Serve para evitar acessar um ponteiro NULL e continuar a busca até encontrar o valor ou chegar ao fim da árvore.
 
-5. Valor não encontrado
-Imprime: "valor não encontrado" (ou similar).
-
-6. Liberar memória
-
-free(filho);
-
-7. Condição do loop
-Evita erro com NULL e continua até achar o valor.
-
-8. Conexão (filho à direita)
-
+8. Se o nodo tem apenas um filho à direita e ele era filho da direita do pai, a conexão acontece aqui:
 pai->dir = filho->dir;
 
-9. Remover 10 (tem filho 5)
-Mensagem: remoção com 1 filho à esquerda.
+9. Para a sequência 15 → 10 → 5, ao chamar rem(raiz, 10), o nodo 10 tem um filho à esquerda, então será exibido:
+10 tem um filho a esquerda
 
-10. Dois ifs verdadeiros?
-Não. Só pode ser esquerda ou direita.
-
+10.Não é possível que os dois if sejam verdadeiros, porque um nodo só pode ser filho da esquerda ou da direita, nunca dos dois ao mesmo tempo.
 
 exercicio 09/03 arvore binaria:
-1. Adicionar nodo 10 à direita do nodo 8
 
+1.
 Nodo *nodo10 = (Nodo*) malloc(sizeof(Nodo));
 nodo10->valor = 10;
 nodo10->esq = NULL;
@@ -122,23 +90,19 @@ nodo10->dir = NULL;
 
 nodo8->dir = nodo10;
 
-2. printf para acessar nodo4 a partir do nodo5
-
+2. 
 printf("%d\n", nodo5->esq->dir->valor);
 
-3. Função imprimir + uso no main
+3. 
 
 void imprimir(Nodo *n){
     if(n != NULL){
         printf("%d\n", n->valor);
     }
 }
-
 Uso:
-
 imprimir(nodo5);
 
-4. Verificar se nodo8 tem filho à esquerda
-
-if(nodo8->esq == NULL){
-    printf("Vazio\n");
+4. 
+if(raiz->dir->esq == NULL)
+	printf("Vazio");
